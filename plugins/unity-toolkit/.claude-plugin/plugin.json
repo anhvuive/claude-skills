@@ -1,0 +1,11 @@
+{
+  "name": "unity-toolkit",
+  "version": "1.0.0",
+  "description": "Unity scaffolding skills (UI, gameplay, MCP tools) theo conventions ca nhan, toi uu mobile.",
+  "author": {
+    "name": "anhvuive",
+    "url": "https://github.com/anhvuive"
+  },
+  "homepage": "https://github.com/anhvuive/claude-skills",
+  "repository": "https://github.com/anhvuive/claude-skills"
+}

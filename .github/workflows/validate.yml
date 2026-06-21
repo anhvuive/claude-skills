@@ -1,0 +1,45 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate JSON manifests
+        run: |
+          python3 - <<'PY'
+          import json, sys, glob
+          ok = True
+          for f in glob.glob('**/.claude-plugin/*.json', recursive=True):
+              try:
+                  json.load(open(f, encoding='utf-8'))
+                  print(f"OK   {f}")
+              except Exception as e:
+                  print(f"FAIL {f}: {e}"); ok = False
+          if not ok: sys.exit(1)
+          PY
+
+      - name: Validate SKILL.md frontmatter
+        run: |
+          python3 - <<'PY'
+          import glob, sys, re
+          ok = True
+          for f in glob.glob('**/SKILL.md', recursive=True):
+              text = open(f, encoding='utf-8').read()
+              m = re.match(r'^---\s*\n(.*?)\n---\s*\n', text, re.S)
+              if not m:
+                  print(f"FAIL {f}: thieu YAML frontmatter"); ok = False; continue
+              fm = m.group(1)
+              missing = [k for k in ('name', 'description') if not re.search(rf'^{k}\s*:', fm, re.M)]
+              if missing:
+                  print(f"FAIL {f}: thieu {missing}"); ok = False
+              else:
+                  print(f"OK   {f}")
+          if not ok: sys.exit(1)
+          PY

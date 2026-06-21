@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Local / secrets (KHONG commit token, API key vao public repo)
+.env
+.env.*
+*.local.json
+secrets/

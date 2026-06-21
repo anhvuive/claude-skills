@@ -1,0 +1,20 @@
+{
+  "name": "anhvuive-skills",
+  "owner": {
+    "name": "anhvuive",
+    "url": "https://github.com/anhvuive"
+  },
+  "metadata": {
+    "description": "Reusable AI skills cho Unity game dev, web development va automation.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "unity-toolkit",
+      "description": "Unity scaffolding skills: UI (prefab + view code), gameplay, MCP tools. Theo conventions ca nhan, toi uu cho mobile.",
+      "source": "./plugins/unity-toolkit",
+      "category": "development",
+      "keywords": ["unity", "csharp", "mobile", "gamedev", "ui"]
+    }
+  ]
+}
